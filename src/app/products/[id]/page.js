@@ -1,6 +1,7 @@
 "use client";
 import Loading from "@/components/Loading";
 import ProductCard from "@/components/ProductCard";
+import { addToCart } from "@/utils/addToCart";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,7 +17,8 @@ export default function ProductDetailPage() {
   const [error, setError] = useState(null);
   const params = useParams();
   const productId = params.id;
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
+  const [ownerId, setOwnerId] = useState(null);
   const router = useRouter();
 
   const isOwner = session && product && session.user.email === product.userEmail;
@@ -101,6 +103,27 @@ export default function ProductDetailPage() {
     }
   };
 
+  useEffect(() => {
+    if (status === "loading") return;
+
+    if (session?.user?.id) {
+      setOwnerId(session.user.id);
+    } else {
+      const guest = localStorage.getItem("guestId");
+      setOwnerId(guest);
+    }
+  }, [status, session]);
+
+  const handleAddToCart = () => {
+    if (!ownerId) return;
+
+    addToCart({
+      ...product,
+      ownerId,
+      ownerType: session?.user?.id ? "user" : "guest",
+    });
+  };
+
   if (loading) {
     return <Loading />
   }
@@ -169,7 +192,9 @@ export default function ProductDetailPage() {
                 <p className="text-zinc-300">{product.details}</p>
               </div>
               <div className="flex flex-col sm:flex-row gap-4">
-                <button className="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 rounded-lg font-medium transition-colors flex-1">
+                <button
+                  onClick={handleAddToCart}
+                  className="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 rounded-lg font-medium transition-colors flex-1">
                   Add to Cart
                 </button>
                 <button className="px-8 py-3 bg-zinc-800 hover:bg-zinc-700 rounded-lg font-medium transition-colors flex-1">

@@ -78,11 +78,18 @@ POST /api/products
 
 ```
 imaginary
+├─ eslint.config.mjs
 ├─ jsconfig.json
 ├─ next.config.mjs
 ├─ package-lock.json
 ├─ package.json
+├─ postcss.config.mjs
 ├─ public
+│  ├─ file.svg
+│  ├─ globe.svg
+│  ├─ next.svg
+│  ├─ vercel.svg
+│  └─ window.svg
 ├─ README.md
 └─ src
    ├─ app
@@ -90,6 +97,10 @@ imaginary
    │  │  ├─ auth
    │  │  │  └─ [...nextauth]
    │  │  │     └─ route.js
+   │  │  ├─ cart
+   │  │  │  ├─ merge
+   │  │  │  │  └─ route.js
+   │  │  │  └─ route.js
    │  │  └─ products
    │  │     ├─ random
    │  │     │  └─ route.js
@@ -98,23 +109,34 @@ imaginary
    │  │        └─ route.js
    │  ├─ dashboard
    │  │  └─ add-product
+   │  │     ├─ loading.js
    │  │     └─ page.js
    │  ├─ favicon.ico
    │  ├─ globals.css
    │  ├─ layout.js
+   │  ├─ loading.js
    │  ├─ login
+   │  │  ├─ loading.js
    │  │  └─ page.js
    │  ├─ page.js
    │  ├─ products
+   │  │  ├─ loading.js
    │  │  ├─ page.js
    │  │  └─ [id]
+   │  │     ├─ loading.js
    │  │     └─ page.js
    │  └─ providers.js
    ├─ components
+   │  ├─ CartModal.js
    │  ├─ Footer.js
    │  ├─ Loading.js
-   │  └─Navbar.js
-   └─ lib
-      └─ mongodb.js
+   │  ├─ Navbar.js
+   │  ├─ NavLink.js
+   │  ├─ ProductCard.js
+   │  └─ ThemeToggle.js
+   ├─ lib
+   │  └─ mongodb.js
+   └─ utils
+      └─ addToCart.js
 
 ```

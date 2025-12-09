@@ -1,16 +1,17 @@
 "use client";
-import { signIn } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import Link from "next/link";
 import { useState } from "react";
 import Swal from "sweetalert2";
 
 export default function Login() {
+  const { data: session, status } = useSession();
   const [loading, setLoading] = useState(false);
 
   const handleGoogleSignIn = async () => {
     setLoading(true);
     try {
-      await signIn("google", { callbackUrl: "/products" });
+      await signIn("google", { callbackUrl: "/products" })
     } catch (error) {
       console.error("Sign in error:", error);
       Swal.fire({
@@ -21,6 +22,7 @@ export default function Login() {
         background: "#18181b",
         color: "#f4f4f5",
       });
+    } finally {
       setLoading(false);
     }
   };
